@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+
+{% endblock title %}
+
+{% block css %}
+  <style>
+    .container {
+      width: 100%;
+      margin: 60px auto;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .intro-container {
+      width: 750px;
+      height: 550px;
+      border-radius: 10px 0 0 10px;
+      /* width: calc(33.33% - 20px); */
+      /* margin: 10px; */   
+      /* background-color: #cbadad;
+      border: 1px solid #ced4da;
+      
+      border-radius: 0 10px 10px 0;
+      box-shadow: 0 0 10px rgba(220, 164, 164, 0.1);
+      padding: 20px;
+      border-right: none; */
+      
+    }
+
+    /* .intro-container img{
+      
+        width: 100%;
+        height: 100px;
+    } */
+
+    .form-container {
+      width: 500px;
+      height: 550px;
+      /* width: calc(33.33% - 20px); */
+      /* margin: 10px; */
+      background-color: #ffffff;
+      border: 1px solid #ced4da;
+      border-radius: 0 10px 10px 0;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      border-left: none;
+    }
+
+    
+
+    .form-container {
+      margin-right: 0; /* Remove right margin for the last column */
+    }
+
+    .form-container h1 {
+      color:  cadetblue ;
+      text-align: center;
+      margin-top: 50px;
+      font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif
+    }
+
+   
+
+    .form-container form {
+      margin-top: 40px;
+      text-align: left;
+      margin-left: 50px;
+    
+    }
+
+    .form-container button {
+      background-color: #007bff;
+      color: #ffffff;
+    }
+
+    .create-account-button {
+      margin-top: 20px;
+      text-align: center;
+      margin-left: 70px;
+    }
+  </style>
+{% endblock css %}
+
+{% block body %}
+<body style="background-color: lightgrey; margin-top: 150px;">
+  <div class="container">
+    <!-- Introduction Section -->
+    <!-- <div class="intro-container"> -->
+        <img class="intro-container" src="{% static 'images/register_page.png' %}" alt="" style="height: 550px; ">
+
+    <!-- </div> -->
+
+    <!-- Login Form Section -->
+    <div class="form-container" style="background-color:wheat;">
+      <h1 style=>Register Form</h1>
+      <form action="" method="POST">
+        {% csrf_token %}
+        {{ forms.as_p }}
+        <button class="btn btn-primary" type="submit" style="align-content: center;">Signup</button>
+        <button class="btn btn-primary" type="reset">Reset</button>
+      </form>      
+    </div>
+  </div>
+</body>
+{% endblock body %} 
+
+{% block js %}
+<script>
+  {% if messages %}
+  // Display messages in an alert box using JavaScript
+  document.addEventListener('DOMContentLoaded', function () {
+    {% for message in messages %}
+      alert("{{ message }}");
+    {% endfor %}
+  });
+  {% endif %}
+</script>
+{% endblock js %}

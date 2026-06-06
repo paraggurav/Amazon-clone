@@ -1,0 +1,91 @@
+{% load static %}
+
+<nav class="navbar navbar-expand-lg navbar-light fixed-top " style="background-color: rgb(56, 56, 57); ">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#" style="color: #f5cb00;"><img src="{% static 'images/logo.png' %}" alt="" style="height: 50px;"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="d-center" id="navbarSupportedContent">
+        
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <form action="{% url 'search1' %}" method="POST" class="d-flex" role="search" style="margin-right: 80px; margin-top: 0px; padding-left: 50px; position:static;">
+            {% csrf_token %}
+            <input class="form-control" type="text" name="search1" placeholder="Search" aria-label="Search" style="width: 500px; height: 40px; display: flex; align-items: center; border-radius: 10px 0 0 10px; border: none; ">
+            <button class="btn btn-outline-info" type="submit" style="background-color:#f5cb00; border-radius: 0 10px 10px 0; width: 60px; border: none; height: 40px;"><i class="bi bi-search" ></i></button>
+          </form>
+          <li class="nav-item">
+            <a class="btn btn-outline-info" style="color:white; border: transparent;" aria-current="page" style="margin-right: 10px; border: transparent;" href="{% url 'about_us' %}">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-outline-info" style="color:white; border: transparent;" aria-current="page" style="margin-right: 10px; border: transparent;" href="{% url 'home' %}">Home</a>
+          </li>
+          {% if user.is_superuser %}
+          <li class="nav-item">
+            <a class="btn btn-outline-info" style="color:white; margin-right: 10px; border: transparent;" href="{% url 'product' %} ">Add Products</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-outline-info" style="color:white; border: transparent;" href="{% url 'product1' %}">Update</a>
+          </li>
+          <!-- <li class="nav-item">
+            <a class="btn btn-outline-info" style="color:white; border: transparent;" href="{% url 'admin_orders' %}">Orders</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-outline-info" style="color:white; border: transparent;" href="{% url 'admin_user_details' %}">Customer Details</a>
+          </li> -->
+         <li>
+          <div class="btn-group" style="margin-right: 100px;">
+            <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-person-circle">  {{ user.first_name }}</i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="dropdownMenuButton2" style="z-index: 1;">
+              <li><a class="dropdown-item active" href="{% url 'admin_orders' %}">All Orders</a></li>
+              <li><a class="dropdown-item" href="{% url 'admin_user_details' %}">Customer Details</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="{% url 'logout' %}">Logout</a></li>
+            </ul>
+          </div>
+        </li>
+        
+
+
+
+          
+        </div>
+          {% elif user.is_authenticated == False %}
+          <li class="nav-item">
+            <a class="btn btn-outline-info" style="color:white; margin-right: 10px; border: transparent;" href="{% url 'register' %}">Register</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-outline-info" style="color:white; margin-right: 10px; border: transparent;" href="{% url 'login' %}">Login</a>
+          </li>
+
+          
+          {% else %} 
+          
+          
+          
+            <div class="dropdown">
+              <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton2" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle">  {{ user.first_name }}</i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="dropdownMenuButton2">
+                <li><a class="dropdown-item active" href="{% url 'profile' %}">Profile</a></li>
+                <li><a class="dropdown-item" href="{% url 'orders' %}">Your Orders</a></li>
+                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="{% url 'logout' %}">Logout</a></li>
+              </ul>
+            </div>
+          
+            <li><button class="btn btn-outline-info padding-left:10px" type="submit" style="border: none; margin-right: 10px; "><a href="{% url 'show_cart' %}"><i class="bi bi-bag-check" style="color: #f5cb00;">cart</i></a></button></li>
+
+          {% endif %}
+        </ul>
+
+          
+        
+
+      </div>
+    </div>
+  </nav>

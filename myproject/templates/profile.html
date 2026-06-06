@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %}
+<style>
+    /* Custom styles for the profile page */
+    body {
+        background-color: #f8f9fa;
+        background-image: url("{% static 'images/profile_back.jpg'%}");
+    background-size: 1700px 915px;
+        /* background-size: cover;
+        background-position: center;
+    } */
+
+    .container {
+        margin-top: 100px;
+        background-image: url('{% static "images/dead.jpg" %}');
+        background-size: cover;
+        background-position: center;
+        padding: 20px;
+    }
+
+    .list-group {
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .list-group-item {
+        color: #000;
+        border: none;
+    }
+
+    .list-group-item.active {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+    }
+
+    .profile-picture {
+        border-radius: 50%;
+        height: 200px;
+        width: 200px;
+        align-self: center;
+        margin-top: 20px;
+    }
+
+    .profile-details {
+        margin-top: 20px;
+    }
+
+    .update-profile-form {
+        margin-top: 20px;
+    }
+</style>
+{% endblock css %}
+
+{% block body %}
+<body>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-4 order-md-2">
+            <!-- List of items -->
+            <div class="list-group">
+                <a href="#" class="list-group-item list-group-item-action active" aria-current="true">Profile</a>
+                <a href="{% url 'orders' %}" class="list-group-item list-group-item-action">Your Orders</a>
+                <a href="#" class="list-group-item list-group-item-action">A third link item</a>
+                <a href="{% url 'contact' %}" class="list-group-item list-group-item-action">Feedback/Complain</a>
+                <a href="{% url 'logout' %}" class="list-group-item list-group-item-action">Logout</a>
+            </div>
+        </div>
+        <div class="col-md-8 order-md-1">
+            <!-- Profile details -->
+            <div class="card">
+                <div class="card-body text-center">
+                    {% if request.user.customerprofile.profile_picture %}
+                        <img src="{{ request.user.customerprofile.profile_picture.url }}" alt="Profile Picture" class="profile-picture">
+                    {% else %}
+                        <i class="bi bi-person-square profile-picture" style="font-size: 100px; color: #6c757d;"></i>
+                    {% endif %}
+                    <div class="profile-details">
+                        <h5 class="card-title">{{ user.first_name }} {{ user.last_name }}</h5>
+                        <p class="card-text text-secondary">{{ user.email }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Update Profile Picture form -->
+            <div class="card update-profile-form mt-4">
+                <div class="card-body">
+                    <h2 class="card-title">Update Profile Picture</h2>
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" class="btn btn-primary" href="{% url 'profile' %}">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Current Profile Picture -->
+            {% if request.user.customerprofile.profile_picture %}
+                <div class="mt-4">
+                    <h4 class="mb-3">Current Profile Picture</h4>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+</body>
+{% endblock body %}

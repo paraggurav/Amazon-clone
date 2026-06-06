@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block body %}
+<body>  
+    
+<style>
+    /* Add your existing styles here */
+
+    body {
+    font-family: "Montserrat", sans-serif;
+    color: lightgray;
+    background-image: url('/static/images/order_back1.jpg'); /* Replace with the actual path to your background image */
+    
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    margin-bottom: 200px;
+  
+}
+    .body-img{
+        margin-top: 100px;
+        margin-bottom: 500px;
+}
+
+    .section-empty {
+        margin-top: 100px;
+    }
+
+    .container-content {
+        padding: 20px;
+        background-color: rgba(255, 255, 255, 0.9); /* Set background color with alpha for transparency */
+        border: 1px solid #d4d4d4;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        border-radius: 15px; /* Add border-radius for rounded corners */
+        overflow: hidden;
+    }
+
+    .billing-text {
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .input-form {
+        margin-top: 50px;
+    }
+
+    .input-box-cart {
+        margin-bottom: 15px;
+    }
+
+    .input-box-cart input,
+    .input-box-cart textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #d4d4d4;
+        border-radius: 5px;
+        font-weight: 600;
+        font-size: 14px;
+        resize: none;
+        outline: none;
+    }
+
+    .total-btn-cart {
+        width: 100%;
+        background-color: #ac1734;
+        border: 1px solid #ac1734;
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        color: #fff;
+        font-weight: 500;
+        cursor: pointer;
+        border-radius: 5px; /* Add border-radius for rounded corners */
+    }
+
+    .total-btn-cart:hover {
+        background-color: #891226;
+        border: 1px solid #891226;
+    }
+
+    .cart-total {
+        border: 1px solid #d4d4d4;
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 5px; /* Add border-radius for rounded corners */
+    }
+
+    .price-total {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+    .price-total p {
+        color: #333;
+        margin: 0;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .text-center-button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+</style>
+
+
+<div class="section-empty">
+    <div class="container container-content">
+        <form action="" method="POST">
+            {% csrf_token %}
+
+            <p class="billing-text">Delivery Information</p>
+
+            <div class="input-form">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="input-box-cart">
+                            <input type="text" placeholder="Full Name" name="name" required>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-box-cart">
+                            <input type="text" placeholder="Mobile Number" name="number" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="input-box-cart">
+                            <input type="text" placeholder="Email Address" name="email" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="input-box-cart">
+                            <textarea rows="4" placeholder="Full Address" name="address" required></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-8"></div>
+                    <div class="col-sm-4">
+                        <button type="submit" class="total-btn-cart" style="background-color: darkorange;">
+                            Place Order
+                            <span>{{ total }}</span>
+                        </button>
+                        <div class="cart-total">
+                            <div class="price-total">
+                                <p>Total</p>
+                                <p><i class="bi bi-currency-rupee"></i>{{ total }}</p>
+                            </div>
+                            <div class="price-total">
+                                <p>Shipping</p>
+                                <p>Free</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            
+        </div>
+    </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        var options = {
+            "key": "{{api_key}}",
+            "currency": "INR",
+            "name": "Acme Corp",
+            "description": "Test Transaction",
+            "image": "https://example.com/your_logo",
+            "order_id": "{{order_id}}",
+            "callback_url": "https://eneqd3r9zrjok.x.pipedream.net/",
+            "prefill": {
+                "name": "Parag Gurav",
+                "email": "tech.ila@example.com",
+                "contact": "9000090000"
+            },
+            "notes": {
+                "address": "Razorpay Corporate Office"
+            },
+            "theme": {
+                "color": "#3399cc"
+            }
+        };
+        var rzp1 = new Razorpay(options);
+        document.getElementById('rzp-button1').onclick = function (e) {
+            rzp1.open();
+            e.preventDefault();
+        }
+    </script>
+
+</body>
+{% endblock body %}
+
+{% block js %}
+<script>
+    {% if messages %}
+    // Display messages in an alert box using JavaScript
+    document.addEventListener('DOMContentLoaded', function () {
+      {% for message in messages %}
+        alert("{{ message }}");
+      {% endfor %}
+    });
+    {% endif %}
+  </script>
+
+    {% endblock js %}
+
+

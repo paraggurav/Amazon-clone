@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% load static %}
+{% block css %}
+<style>
+    /* Add your custom CSS here */
+    body {
+        background-image: url("{% static 'images/add.jpg' %}");
+    }
+
+    .container-content {
+        padding: 20px;
+    }
+
+    .col-sm-3,
+    .col-sm-9 {
+        margin-top: 20px;
+        padding: 0; /* Remove padding */
+    }
+
+    .update-form-container {
+        background-color: rgba(0, 123, 255, 0.7); /* Use rgba to set background color with alpha value for transparency */
+        color: #fff;
+        text-align: center;
+        padding: 10px;
+        margin-top: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-container button {
+        text-align: center; /* Center align the content inside the form */
+    }
+
+    .update-form-container h1 {
+        margin: 0;
+    }
+
+    .update-form {
+        margin-top: 20px;
+    }
+
+    .search-form {
+        margin-right: 20px;
+        padding-left: 20px;
+        display: flex;
+        align-items: center;
+    }
+
+    .search-input {
+        width: 300px;
+        display: flex;
+        align-items: center;
+    }
+
+    .search-btn {
+        background-color: #f5cb00;
+        border-radius: 50%;
+    }
+
+    .all-cat1 {
+        background-color: paleturquoise;
+        margin-top: 20px;
+        padding: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    #s1 {
+        margin-top: 20px;
+    }
+
+    #cat-1 {
+        margin-top: 20px;
+    }
+
+    .cat-link {
+        color: rgb(9, 13, 17);
+        text-decoration: none;
+    }
+
+    .cat-link li {
+        text-align: center;
+        color: black;
+        margin-left: 30px;
+        list-style: none;
+    }
+
+    .col-sm-8 {
+        margin-top: 20px;
+    }
+
+    .table-container {
+        margin-top: 20px;
+        width: 100%;
+    }
+
+    .table-title {
+        margin-bottom: 10px;
+    }
+
+    .table {
+        background-color: rgba(255, 255, 255, 0.7); /* Use rgba to set background color with alpha value for transparency */
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        border-collapse: collapse;
+        border-radius: 10px;
+    }
+
+    .table th,
+    .table td {
+        text-align: center;
+        /* border: 1px solid ; */
+        padding: 8px;
+    }
+
+    .update-btn,
+    .delete-btn {
+        width: 80px;
+    }
+    
+</style>
+{% endblock css %}
+
+{% block body %}
+<body style="background-color: lightgrey;">
+    
+<div class="container-fluid" style="margin-top: 100px">
+    <div class="row">
+        <!-- Add Product Form -->
+        <div class="col-sm-3">
+            
+            <div class="container-fluid shadow" style="background-color: rgba(255, 255, 255, 0.7); border-radius: 10px;     ">
+                <div class="container-fluid bg-primary p-2 shadow" style="margin-top: 20px; background-color: #f5cb00;">
+                    <h1 style="width: 100%; margin-left: 60px;">Update</h1>
+                </div>
+                <form action="" method="POST" enctype="multipart/form-data" class="mt-2">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <input type="submit" value="Submit" class="btn btn-primary" style="background-color: #f5cb00; border: none;">
+                    <button class="btn btn-danger" type="clear">Clear</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Product Details Table -->
+        <div class="col-sm-9">
+            <div class="table-container">
+                <!-- <h4 class="table-title" style="text-align: center; margin-bottom: 20px;">Product Details</h4> -->
+                <table class="container-fluid table">
+                    <thead>
+                        <tr>
+                            <th scope="col">id</th>
+                            <th scope="col">Product Name</th>
+                            <th scope="col">Product Category</th>
+                            <th scope="col">Product Details</th>
+                            <th scope="col">Product Image</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Update</th>
+                            <th scope="col">Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in prod %}
+                        <tr>
+                            <td>{{ i.id }}</td>
+                            <td><strong>{{ i.title }}</strong></td>
+                            <td>{{ i.cat }}</td>
+                            <td>{{ i.desc }}</td>
+                            <td style="width: 15%;"><img src="{{ i.image.url }}" class="card-img-top" alt="..." style="height: 150px; width: 80%; align-content: center;"></td>
+                            <td style="width: 10%;"><i class="bi bi-currency-rupee" ></i>{{ i.price }}</td>
+                            <td><a href="{% url 'update' i.id %}" class="btn btn-primary update-btn">Update</a></td>
+                            <td>
+                                <form action="{% url 'delete1' i.id %}" method="POST">
+                                    {% csrf_token %}
+                                    <button class="btn btn-danger delete-btn">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+</body>
+{% endblock body %}
+
+{% block js %}
+<!-- Add your JavaScript here if needed -->
+<script>
+    {% if messages %}
+    // Display messages in an alert box using JavaScript
+    document.addEventListener('DOMContentLoaded', function () {
+      {% for message in messages %}
+        alert("{{ message }}");
+      {% endfor %}
+    });
+    {% endif %}
+</script>
+{% endblock js %}

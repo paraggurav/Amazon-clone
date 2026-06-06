@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %}
+<style>
+    body {
+        background-image: url("{% static 'images/order_back.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        background-color: yellow;
+      
+    }
+    /* .body-img{
+      margin-bottom: 700px;
+    } */
+
+    .container {
+        display: flex;
+        /* flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh; */
+        margin-top: 100px;
+        text-align: center;
+    }
+
+    /* table {
+        text-align: center;
+        border-collapse: collapse;
+        width: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+    } */
+/* 
+    th, td {
+        vertical-align: middle;
+        border: 1px solid black;
+        padding: 8px;
+    }
+
+    th {
+        background-color: #f2f2f2;
+        border: 1px solid black;
+    } */
+
+    /* .btn-group input[type="radio"] {
+        display: none;
+    }
+
+    .btn-group label {
+        padding: 8px 16px;
+    }
+
+    .btn-group input[type="radio"]:checked + label {
+        background-color: #007bff;
+        color: #fff;
+    } */
+/*
+    @media (max-width: 767px) {
+        .single-box {
+            margin-bottom: 50px;
+        }
+    }
+
+    @media (min-width: 768px) and (max-width: 991px) {
+        .single-box {
+            margin-bottom: 50px;
+        }
+    }*/
+</style> 
+{% endblock css %}
+
+{% block body %}
+<div class="container">
+    <table class="table" style="border: solid; border-radius: 10px;">
+        <thead>
+            <tr style="border-bottom: salmon;">
+                <th scope="col">Name</th>
+                <th scope="col">Address</th>
+                <th scope="col">Mobile No.</th>
+                <th scope="col">Product Name</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Total Amount</th>
+                <!-- <th scope="col">Status</th> -->
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in user_orders %}
+            <tr>
+                <td>{{ order.fname }}</td>
+                <td>{{ order.Address }}</td>
+                <td>{{ order.mobile_no }}</td>
+                <td>{{ order.product.title }}</td>
+                <td>{{ order.quntity }}</td>
+                <td><i class="bi bi-currency-rupee" style="color: black; font-size: medium; top: 2px;"></i>{{ order.total_amount }}</td>
+                <td style="margin-left: 20px;">
+                    <!-- <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+                        <input type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" checked>
+                        <label class="btn btn-outline-primary" for="btnradio1">Approved</label>
+                      
+                        <input type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off">
+                        <label class="btn btn-outline-primary" for="btnradio2">Delivered</label>
+                      
+                      </div> -->
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock body %}
+
+{% block js %}
+<script>
+    {% if messages %}
+    // Display messages in an alert box using JavaScript
+    document.addEventListener('DOMContentLoaded', function () {
+      {% for message in messages %}
+        alert("{{ message }}");
+      {% endfor %}
+    });
+    {% endif %}
+</script>
+{% endblock js %}

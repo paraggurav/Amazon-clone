@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+     
+{% endblock title %}
+
+{% block css %}
+  <style>
+    body {
+      background-image: url("{% static 'images/login_back.jpg' %}");
+      background-size: cover; /* Adjusts the background image to cover the entire container */
+      background-position: center;
+  }
+    /* body-img{
+      height:500px;
+      width: 100%;
+    } */
+
+    .container {
+      width: 100%;
+      margin: 60px auto;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .intro-container {
+      width: 850px;
+      height: 500px;
+      /* width: calc(33.33% - 20px); */
+      /* margin: 10px; */
+      background-color: #cbadad;
+      border: 1px solid #ced4da;
+      border-radius: 10px 0 0 10px;
+      box-shadow: 0 0 10px rgba(220, 164, 164, 0.1);
+      padding: 20px;
+      border-right: none;
+      
+    }
+
+    .form-container {
+      width: 400px;
+      /* width: calc(33.33% - 20px); */
+      /* margin: 10px; */
+      background-color: #ffffff;
+      border: 1px solid #ced4da;
+      border-radius: 0 10px 10px 0;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      border-left: none;
+    }
+
+    .form-container {
+      margin-right: 0; /* Remove right margin for the last column */
+    }
+
+    .form-container h1,
+    .intro-container h1 {
+      color:  cadetblue ;
+      text-align: center;
+      margin-top: 50px;
+      font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif
+    }
+
+    .intro-container p {
+      margin-left: 70px;
+      margin-right: 50px;
+      text-indent: 40px;
+      margin-top: 20px;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      color: #ffffff;
+    }
+
+    .form-container form {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .form-container button {
+      background-color: #007bff;
+      color: #ffffff;
+    }
+
+    .create-account-button {
+      margin-top: 20px;
+      text-align: center;
+      margin-left: 70px;
+    }
+    
+  </style>
+{% endblock css %}
+
+{% block body %}
+<body style=" margin-top: 150px;">
+  <div class="container">
+    <!-- Introduction Section -->
+    <div class="intro-container">
+      <h1>Welcome to TECH-IL@ </h1>
+      <p>Discover the latest gadgets and electronics to enhance your digital lifestyle at Tech-Ila Electronics, 
+        we bring you the latest and greatest in the world of gadgets and technology. 
+        As your one-stop destination for cutting-edge electronics, 
+        we pride ourselves on offering a curated selection of top-quality products that cater to your digital lifestyle.</p>
+      <!-- Add more intro details as needed -->
+    </div>
+
+    <!-- Login Form Section -->
+    <div class="form-container">
+      <h1 style=>Login Form</h1>
+      <form action="" method="POST">
+        {% csrf_token %}
+        {{ forms.as_p }}
+        <button class="btn btn-primary" type="submit">Login</button>
+        <button class="btn btn-primary" type="reset">Clear</button>
+      </form>
+      <p style="border-bottom: 1px solid #ccc; padding-bottom: 10px;"></p>
+      <a href="{% url 'register' %}">
+        <button class="btn  create-account-button">Create Your Account Here</button>
+      </a>
+    </div>
+  </div>
+</body>
+{% endblock body %} 
+
+{% block js %}
+<script>
+  {% if messages %}
+  // Display messages in an alert box using JavaScript
+  document.addEventListener('DOMContentLoaded', function () {
+    {% for message in messages %}
+      alert("{{ message }}");
+    {% endfor %}
+  });
+  {% endif %}
+
+
+</script>
+
+{% endblock js %}

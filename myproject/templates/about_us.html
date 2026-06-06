@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+  <!-- Add your title content here if needed -->
+{% endblock title %}
+
+{% block css %}
+<style>
+  body {
+    font-family: "Arial", sans-serif;
+    background-image: url("{% static 'images/about.jpg' %}");
+    color: #333;
+    margin: 0;
+    padding: 0;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .about-container {
+    max-width: 800px;
+    margin: auto;
+    background-color: rgba(255, 255, 255, 0.7); /* Set background color with alpha value for transparency */
+    border: 2px solid #ddd;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    color: #333;
+    text-align: left;
+  }
+
+  h1, h4, h6 {
+    color: #ac1734;
+    text-align: center;
+  }
+
+  p {
+    line-height: 1.6;
+    text-align: justify;
+  }
+
+  hr {
+    background-color: #ac1734;
+    margin: 20px 0;
+  }
+
+  .contact-info {
+    font-weight: bold;
+  }
+
+  .carousel img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+    margin-top: 0%;
+  }
+
+</style>
+{% endblock css %}
+
+{% block body %}
+<body style="background-color: lightgray;">
+  
+    <div class="about-container" style="max-width: 60%; ">
+      
+        <h1 style="margin-top: 100px;"></h1>
+        <h1>About Us</h1>
+        <div class="carousel">
+          <img src="{% static 'images/about_us_carosal.jpg' %}" alt="Carousel Image 1">
+          <!-- Add more carousel images as needed -->
+        </div>
+        <div>
+            
+
+            <p >Welcome to TECH-ILA, your go-to destination for cutting-edge electronics. 
+            Established with a passion for technology and a commitment to delivering exceptional products, we take pride in being your reliable source for the latest gadgets and devices.</p>
+
+            <h4 style="text-align: left;">Our Mission</h4>
+            
+            <p style="text-indent: 50px;">At TECH-ILA, our mission is to provide an unparalleled shopping experience for tech enthusiasts. 
+            We aim to bring innovation to your fingertips by curating a diverse range of top-quality electronics, including laptops, smartwatches, mobiles, headphones, and home audio systems. Our commitment is to offer the latest and greatest in technology, ensuring that you stay ahead in the dynamic world of electronic advancements.</p>
+
+            <h4 style="text-align: left;">Why Choose Us?</h4>
+            
+            <p><b>Wide Selection:</b> Discover a vast array of products, carefully selected to cater to your tech needs. From powerful laptops for productivity to stylish smartwatches, we have something for everyone. </p>
+            
+            <p><b>Quality Assurance:</b> We understand the importance of reliable and high-quality electronics. That's why we partner with trusted brands and manufacturers to bring you products that meet the highest standards.</p>
+            
+            <p><b>Expert Advice:</b> Not sure which product suits your requirements? Our knowledgeable team is here to assist you. Whether you need advice on choosing the right laptop for work or finding the perfect headphones for immersive audio, we've got you covered.</p>
+            
+            <p><b>Secure Shopping:</b> Shop with confidence knowing that your transactions are secure. We prioritize the privacy and security of our customers, ensuring a safe online shopping environment.</p>
+            
+            <p><b>Fast and Reliable Shipping:</b> Receive your orders promptly with our fast and reliable shipping services. We strive to dispatch your purchases quickly, so you can start enjoying your new gadgets as soon as possible.</p>
+
+            <h4 style="text-align: left;">Our Product Categories:</h4>
+            
+            <p><b>Laptops:</b> Explore a range of laptops that combine performance, style, and versatility. Whether you need a device for work, gaming, or creativity, we have options to suit every need.</p>
+            
+              <p><b>Smartwatches:</b> Stay connected and active with our collection of smartwatches. Track your fitness, receive notifications, and add a touch of smart technology to your daily life.</p>
+            
+              <p><b>Mobiles:</b> Upgrade your smartphone experience with our selection of the latest mobile devices. From flagship models to budget-friendly options, find the perfect phone for your lifestyle.</p>
+            
+              <p><b>Headphones:</b> Immerse yourself in crystal-clear audio with our premium headphones. Whether you prefer over-ear, in-ear, or on-ear styles, our collection offers an exceptional listening experience.</p>
+            
+              <p><b>Home Audio:</b> Elevate your home entertainment with our home audio systems. From sleek soundbars to powerful speakers, we have solutions to enhance your audiovisual experience.</p>
+
+            <p>Thank you for choosing TECH-ILA. We are dedicated to providing you with the best in electronics, ensuring that you stay connected, entertained, and productive. Explore our collection and embrace the future of technology with us!</p>
+
+            <h4>Contact Us</h4>
+            <p style="text-align: center;">Have a question or need assistance? We are here for you!</p>
+            
+            <h4 class="contact-info">Customer Support:</h4>
+            <p class="contact-info" style="text-align: center;">Phone: [+91-1800-555-9898]<br>Email: [tech.ila@gmail.com]</p>
+
+            <h4>Visit Us:</h4>
+            <p style="text-align: center;">[Your Store Address]</p>
+            
+            <p style="text-align: center;">Follow us on social media for the latest updates, promotions, and tech trends:</p>
+            
+            <h6 style="color: black;">Facebook: [https://www.facebook.com/Tech-il@]<br>Twitter: [https://twitter.com/Tech-il@]<br>Instagram: [https://www.instagram.com/Tech-il@/]</h6>
+
+            <p style="text-align: center;">Thank you for choosing TECH-ILA – Where Technology Meets Lifestyle!</p> 
+            <h6 style="margin-left: 50px;">Team TECH_IL@</h6>
+        </div>
+    </div>
+</body>
+
+{% endblock body %}
+
+{% block js %}
+<script>
+  {% if messages %}
+  // Display messages in an alert box using JavaScript
+  document.addEventListener('DOMContentLoaded', function () {
+    {% for message in messages %}
+      alert("{{ message }}");
+    {% endfor %}
+  });
+  {% endif %}
+</script>
+{% endblock js %}

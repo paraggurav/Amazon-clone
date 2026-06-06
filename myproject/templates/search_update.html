@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% endblock title %}
+
+{% block css %}
+<style>
+.wrapper {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  /* background-color: aliceblue; */
+}
+</style>
+{% endblock css %}
+
+{% block body %}
+<div class="col-sm-8">
+    <table class="table" style="margin-top: 60px;">
+        <h4>Product Details</h4>
+        <thead>
+          <tr>
+            <th scope="col">id</th>
+            <th scope="col">Product_name</th>
+            <th scope="col">Product_company</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Product_image</th>
+            <th scope="col">price</th>
+          </tr>
+        </thead>
+        <tbody>
+            {% for i in prod %}
+          <tr>
+            <th scope="row">{{i.id}}</th>
+            <td>{{i.title}}</td>
+            <td>{{i.cat}}</td>
+            <td>{{i.desc}}</td>
+            <td><img src="{{i.image.url}}" class="card-img-top" alt="..." style="height: 150px; width: 80%; align-content: center;"></td>
+            <td>{{i.price}}</td>
+            <td><a href="{% url 'update' i.id %}"><button class="btn btn-primary">Update</button></a></td>
+            <td>
+                <form action="{% url 'delete1' i.id %}" method="POST">
+                {% csrf_token %}
+                <button class="btn btn-danger">Delete</button></form></td>
+          </tr>
+          
+          {% endfor %}
+        </tbody>
+      </table>
+
+
+   </div>
+        
+{% endblock body %}
+
+{% block js %}
+{% endblock js%}

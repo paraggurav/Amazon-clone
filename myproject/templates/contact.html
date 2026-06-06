@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% endblock title %}
+
+{% block css %}
+<style>
+body{
+  background-color: grey;
+  }
+</style>
+{% endblock css %}
+
+{% block body %}
+<body style="background-color: grey;">
+    
+
+    <div class="container" style="width: 600px; height: 600px; margin-top:60px; background-color: white;">
+        <div class="container bg-primary p-2 mt-2 shadow">
+            <h1 style="text-align: center;">Feedback & Complaint</h1>
+        </div >
+        <div class="container mt-4">
+      
+        <form action="" method="POST">
+         {% csrf_token %} 
+        {{form.as_p}}
+        <input type="submit">
+        </form>
+        <br>
+        <p style="border-bottom: 1px solid #ccc; padding-bottom: 10px;"></p>
+       
+        </div>
+    </div>
+ 
+    
+    {% if messages %}
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        {% for message in messages %}
+          alert("{{ message }}");
+        {% endfor %}
+      });
+    </script>
+  {% endif %}
+    
+    </body>
+
+{% endblock body %}
+
+{% block js %}
+{% endblock js%}

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+{% endblock title %}
+
+{% block css %}
+<style>
+  .body{
+    background-color: gray;
+  }
+
+  img:hover{
+    border: 2px solid rgba(0, 0, 0, 0);
+  }
+  
+  .wrapper {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    /* background-color: aliceblue; */
+  }
+  
+  .card{
+    background-color: #fff;
+    margin-right:20px;
+  }
+  
+  .card-title {
+      /* color: #3a08e1; Default color for the title */
+      transition: color 0.3s ease; /* Add a smooth transition effect for the color change */
+  }
+  
+.card-title:hover {
+      color: #f00; /* Change the color to red when the mouse is over the title */
+  }
+  
+  
+</style>
+{% endblock css %}
+
+{% block body %}
+<body>
+  
+
+
+<div class="container-fluid "style=" margin-top:60px;">
+  <div class="container-fluid" style="width: 100%;">
+    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel" style="width:100%">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="{% static 'images/newimg.jpg' %}" class="d-block w-100" alt="..." style="height: 500px; width: 90%;">
+        </div>
+        <div class="carousel-item">
+          <img src="{% static 'images/newimg_3.jpg' %}" class="d-block w-100" alt="..." style="height: 500px; width: 90%;">
+        </div>
+        <div class="carousel-item">
+          <img src="{% static 'images/newimg4.jpg' %}" class="d-block w-100" alt="..." style="height: 500px; width: 90%;">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+  <div class="container-fluid">
+  <div class="row ">
+    <div class="container-fluid  mt-2 "  class="all-cat1" style="background-color: paleturquoise;">
+      <div class="row " id="s1">
+        {% for i in category %}
+        <div class="col-sm-2 " id="cat-1" style="margin-top: 50px;">
+          <a href="{% url 'cat' i.id %}" style="color: rgb(9, 13, 17);">
+            <div>
+              <img class="card-img-top n1" src="{{i.image.url}}" alt="Card image cap" style="height:250px;width: 250px;object-fit: cover;">
+              <p style="text-align: center;color: black; margin-left: 30px;"><strong>{{i.title}}</strong></p>
+            </div>
+          </a>
+          
+        </div>
+        {% endfor %}
+    
+        
+      </div>
+    </div>
+   <p style="border-bottom: 1px solid #ccc; padding-bottom: 10px;"></p>
+    <h5>Our best selling products</h5>
+  
+   <div class="col-sm mt-4 wrapper" style="margin-top: 100px; overflow-x: auto;">
+    {% for cat in products %}
+    <a href="{% url 'show_product' cat.id %}" class="card-link">
+        <div class="border:none" style="width: 300px; margin-top: 50px;">
+            <img class="card-img-top" src="{{cat.image.url}}" alt="Card image cap"  style="object-fit: fill; height: 150px; width: 80%; align-content: center;">
+            <div class="card-body">
+                <h5 class="card-title" style="width: 90%;">{{cat.title}}</h5>
+                <p class="card-text" style="color: black; width: 80%;">{{cat.desc}}</p>
+                <p style="color: black;"><i class="bi bi-currency-rupee" ></i> {{cat.price}}</p>
+                <p>
+                    <i style="color: #ffc107;" class="bi bi-star-fill"></i>
+                    <i style="color: #ffc107;" class="bi bi-star-fill"></i>
+                    <i style="color: #ffc107;" class="bi bi-star-fill"></i>
+                    <i style="color: #ffc107;" class="bi bi-star-fill"></i>
+                    <i style="color: #ffc107;" class="bi bi-star-half"></i>
+                </p>
+            </div>
+           
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+  </div>
+  </div>
+  
+</div>
+</body>
+{% endblock body %}
+
+{% block js %}
+<script>
+  {% if messages %}
+  // Display messages in an alert box using JavaScript
+  document.addEventListener('DOMContentLoaded', function () {
+    {% for message in messages %}
+      alert("{{ message }}");
+    {% endfor %}
+  });
+  {% endif %}
+</script>
+{% endblock js%}

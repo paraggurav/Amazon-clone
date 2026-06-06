@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% endblock title %}
+
+{% block css %}
+<style>
+.wrapper {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  /* background-color: aliceblue; */
+}
+</style>
+{% endblock css %}
+
+{% block body %}
+<div class="col-sm  wrapper" style="margin-top:60px" >
+    {% for i in result %}
+    <a href="{% url 'show_product' i.id %}" class="card-link">
+<div class="border:none" style="width: 300px; margin-top: 50px;">
+    <img src="{{i.image.url}}" class="card-img-top" alt="..." style="height: 150px; width: 80%; align-content: center;">
+    <div class="card-body">
+      <h5 class="card-title" style="width: 90%;">{{i.title}}</h5>
+      <p class="card-text" style="width: 80%;">{{i.desc}}</p>
+      <p style="color: black;"><i class="bi bi-currency-rupee" ></i> {{i.price}}</p>
+      <p><i style="color: #ffc107;" class="bi bi-star-fill"></i>
+        <i style="color: #ffc107;" class="bi bi-star-fill"></i>
+        <i style="color: #ffc107;" class="bi bi-star-fill"></i>
+        <i style="color: #ffc107;" class="bi bi-star-fill"></i>
+        <i style="color: #ffc107;" class="bi bi-star-half"></i></p>
+      
+    </div>
+  </div></a>
+  {% endfor %}
+</div>
+        
+{% endblock body %}
+
+{% block js %}
+<script>
+  {% if messages %}
+  // Display messages in an alert box using JavaScript
+  document.addEventListener('DOMContentLoaded', function () {
+    {% for message in messages %}
+      alert("{{ message }}");
+    {% endfor %}
+  });
+  {% endif %}
+</script>
+{% endblock js%}
